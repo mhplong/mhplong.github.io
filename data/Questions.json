@@ -1,52 +1,52 @@
 [
   {
     "Order": 1,
-    "Name": "False Spring",
-    "Description": "Is it actually spring yet, or are we being emotionally manipulated by a week of sun?"
+    "Name": "Sleigh the Final Meeting",
+    "Description": "It’s the last Toastmasters meeting of the year—if your 2026 speaking journey were a sleigh ride, did you glide smoothly over the snow or hit a few unexpected chimney bricks along the way?"
   },
   {
     "Order": 2,
-    "Name": "March Madness",
-    "Description": "What's something irrational you've gotten overly competitive about?"
+    "Name": "Naughty or Nice List Audit",
+    "Description": "If Santa kept a Toastmasters naughty-or-nice list, would you get extra points for eliminating 'ums' and 'ahs,' or coal in your stocking for running past the red light?"
   },
   {
     "Order": 3,
-    "Name": "Spring Cleaning",
-    "Description": "If you could \"declutter\" one habit or thought, what would you toss out first?"
+    "Name": "Re-Gifting a Speech",
+    "Description": "Holiday re-gifting is a delicate art—if you could wrap up one speech or skill from this year and gift it to a fellow member for next year, what would it be and why?"
   },
   {
     "Order": 4,
-    "Name": "Weather Whiplash",
-    "Description": "How does your mood change when the weather can't make up its mind?"
+    "Name": "The Fruitcake of Resolutions",
+    "Description": "Like a holiday fruitcake, some New Year’s resolutions get passed around untouched for decades. Which goal from 2026 are you finally retiring, and which one are you actually excited to take a bite out of in 2027?"
   },
   {
     "Order": 5,
-    "Name": "Time Shift",
-    "Description": "How do you feel about losing an hour to daylight saving time?"
-  },    
+    "Name": "Ugly Sweater Confidence",
+    "Description": "The best ugly Christmas sweaters are worn with zero apology. What’s a bold, slightly outrageous speaking habit or topic you want to wear with ugly-sweater confidence next year?"
+  },
   {
     "Order": 6,
-    "Name": "Green Dreams",
-    "Description": "What's something new you'd like to grow this season?"
-  },    
+    "Name": "Holiday Dinner Table Topics",
+    "Description": "Surviving family holiday dinners is basically extreme Table Topics. What’s your go-to strategy for pivoting gracefully when a relative asks an unexpected—or mildly awkward—question?"
+  },
   {
     "Order": 7,
-    "Name": "Fresh Start",
-    "Description": "If this month were a reset button, what would you restart differently?"
-  },   
+    "Name": "Santa’s 60-Second Pitch",
+    "Description": "Imagine Santa has to give a one-minute Table Topics speech to justify why elves deserve a raise before Christmas Eve. What’s his opening hook?"
+  },
   {
     "Order": 8,
-    "Name": "Rain Check",
-    "Description": "What's something you've been putting off that future-you keeps side-eyeing?"
-  },   
+    "Name": "Wrapping Up 2026",
+    "Description": "If 2026 were a holiday gift box, would it be neatly wrapped with a crisp ribbon, or held together by frantic last-minute tape and pure optimism?"
+  },
   {
     "Order": 9,
-    "Name": "Bracket Life",
-    "Description": "If you made a bracket of your daily habits, which one would win the championship?"
+    "Name": "Ghost of Speeches Past",
+    "Description": "Channeling A Christmas Carol: if the Ghost of Toastmasters Past, Present, and Future visited you tonight, which one would have the best advice for your next speech?"
   },
   {
     "Order": 10,
-    "Name": "Season Shift",
-    "Description": "What helps you transition when life moves into a new phase?"
+    "Name": "One Final Toast",
+    "Description": "Before the ball drops and we ring in the new year, raise an imaginary glass—what’s one moment, laugh, or milestone from this club in 2026 that deserves a standing ovation?"
   }
 ]
