@@ -6,39 +6,46 @@ class QuestionCard extends HTMLElement {
   }
 
   connectedCallback() {
-    $.get("js/templates/questioncard.template.html", (data) => {
-      var slotData = this.innerHTML;
-      this.innerHTML = data;
+    if (this._initialized) return;
+    this._initialized = true;
 
-      this.querySelector("slot[name='header']").innerHTML = this.getAttribute("header");
-      this.querySelector(".card-text").innerHTML = slotData;
+    const order = this.getAttribute("order") || "";
+    const header = this.getAttribute("header") || "";
+    const duration = parseFloat(this.getAttribute("duration")) || 0;
+    const description = this.textContent.trim();
+
+    this.setAttribute("role", "button");
+    this.setAttribute("tabindex", "0");
+    this.setAttribute("aria-label", `${header}: ${description}`);
+
+    $.get("js/templates/questioncard.template.html", (data) => {
+      this.innerHTML = data;
+      const headerEl = this.querySelector("slot[name='header']");
+      const orderEl = this.querySelector(".question-order");
+      const textEl = this.querySelector(".card-text");
+
+      if (headerEl) headerEl.textContent = header;
+      if (orderEl) orderEl.textContent = order ? `#${order}` : "";
+      if (textEl) textEl.textContent = description;
     });
 
-    $(this).on("click", () => { this.#selectCard(); });
+    const emitSelect = () => {
+      this.dispatchEvent(
+        new CustomEvent("question-select", {
+          bubbles: true,
+          detail: { order, header, description, duration },
+        })
+      );
+    };
+
+    $(this).on("click", emitSelect);
+    $(this).on("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        emitSelect();
+      }
+    });
   }
-
-  #selectCard(e) {
-    var duration = this.getAttribute("duration") * 60 * 1000;
-    
-    var centeredItems = $(".middle");
-    if (centeredItems.length > 0) {
-      centeredItems.removeClass("middle");
-      centeredItems.removeClass("fullscreen");
-      centeredItems.children(".card").addClass("hover");
-    }
-
-    $(this).addClass("middle");
-    $(this).addClass("fullscreen");
-
-    $(this).children(".card").removeClass("hover");
-    setTimeout(() => {
-      $(this).removeClass("fullscreen");
-      $(this).removeClass("middle");
-
-      $(this).children(".card").addClass("hover");
-    }, duration);
-  }
-
 }
 
 export { QuestionCard };

@@ -1,8 +1,11 @@
-<div class="card hover m-2">
-  <h5 class="card-header">
-    <slot name="header"></slot>
-  </h5>
-  <div class="card-body">
-    <p class="card-text"></p>
+<div class="card h-100 shadow-sm">
+  <div class="card-header d-flex align-items-center justify-content-between gap-2">
+    <h5 class="mb-0 fs-6 fw-semibold">
+      <slot name="header"></slot>
+    </h5>
+    <span class="badge bg-secondary rounded-pill question-order"></span>
+  </div>
+  <div class="card-body d-flex flex-column">
+    <p class="card-text mb-0"></p>
   </div>
 </div>

@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-  <title>mhplong.github.io</title>
+  <meta charset="utf-8">
+  <title>Random Questions - mhplong.github.io</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link href="dist/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <script src="dist/jquery/jquery.min.js"></script>
@@ -13,39 +14,175 @@
   <link rel="stylesheet" type="text/css" href="css/main.css" />
 </head>
 
-<body>
-  <div class="jumbotron mainTitle">
-    <h1>Random Questions</h1>
-    <p class="lead">Humorous impromptu speaking exercises.</p>
-  </div>
+<body class="d-flex flex-column min-vh-100">
+  <header class="jumbotron mainTitle mb-0 py-4 py-md-5 px-3">
+    <div class="container">
+      <h1 class="display-5 fw-semibold mb-1">Random Questions</h1>
+      <p class="lead mb-0">Humorous impromptu speaking exercises.</p>
+    </div>
+  </header>
 
   <nav-bar current-page="Random Questions"></nav-bar>
 
-  <div id="questions" class="d-flex justify-content-center flex-wrap p-2">
+  <main class="container my-4 flex-grow-1">
+    <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-2 mb-4">
+      <div class="d-flex align-items-center gap-2">
+        <span id="questionCount" class="badge bg-dark">Loading...</span>
+        <span class="text-muted small">Tap any card to focus</span>
+      </div>
+      <button id="randomQuestionBtn" type="button" class="btn btn-primary" disabled>
+        Pick Random Question
+      </button>
+    </div>
+
+    <div id="questions" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 g-md-4"></div>
+  </main>
+
+  <div class="modal fade" id="questionModal" tabindex="-1" aria-labelledby="questionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div class="d-flex align-items-center gap-2">
+            <span id="questionModalOrder" class="badge bg-secondary rounded-pill"></span>
+            <h5 class="modal-title mb-0" id="questionModalLabel"></h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="questionModalBody" class="fs-5 mb-0"></p>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <span id="questionModalTimer" class="badge bg-light text-dark border"></span>
+          <div class="d-flex gap-2">
+            <button id="nextRandomBtn" type="button" class="btn btn-outline-primary">Pick Another</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <footer class="jumbotron text-center">
-    <div class="row">
-      <div class="col">Mark Long</div>
-      <div class="col">Contact: mhplong@gmail.com</div>
+  <footer class="jumbotron text-center mb-0 py-3 mt-auto">
+    <div class="container">
+      <div class="row gy-1">
+        <div class="col-12 col-sm-6 text-sm-end">Mark Long</div>
+        <div class="col-12 col-sm-6 text-sm-start">Contact: mhplong@gmail.com</div>
+      </div>
     </div>
   </footer>
 
-</body>
+  <script>
+    $(document).ready(function () {
+      var loadedQuestions = [];
+      var defaultDurationMinutes = 0.5;
+      var modalEl = document.getElementById("questionModal");
+      var questionModal = new bootstrap.Modal(modalEl);
+      var closeTimer = null;
+      var countdownInterval = null;
 
-<script>
-  $(document).ready(function () {
-    $.getJSON("data/Questions.json", function (data) {
-      var items = [];
-      $.each(data, function (key, val) {
-        items.push(`<question-card order='${val.Order}' duration='0.5' header='${val.Name}'>
-                      ${val.Description}
-                    </question-card>`);
+      function clearModalTimers() {
+        if (closeTimer) {
+          clearTimeout(closeTimer);
+          closeTimer = null;
+        }
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+      }
+
+      function showQuestionModal(item) {
+        if (!item) return;
+        clearModalTimers();
+
+        $("#questionModalOrder").text(item.Order ? "#" + item.Order : "");
+        $("#questionModalLabel").text(item.Name || "");
+        $("#questionModalBody").text(item.Description || "");
+
+        var durationMinutes = item.Duration > 0 ? item.Duration : defaultDurationMinutes;
+        var remainingSeconds = Math.round(durationMinutes * 60);
+        var $timer = $("#questionModalTimer");
+
+        if (remainingSeconds > 0) {
+          $timer.text(remainingSeconds + "s").show();
+          countdownInterval = setInterval(function () {
+            remainingSeconds -= 1;
+            if (remainingSeconds > 0) {
+              $timer.text(remainingSeconds + "s");
+            } else {
+              clearModalTimers();
+            }
+          }, 1000);
+
+          closeTimer = setTimeout(function () {
+            clearModalTimers();
+            questionModal.hide();
+          }, durationMinutes * 60 * 1000);
+        } else {
+          $timer.hide();
+        }
+
+        questionModal.show();
+      }
+
+      function pickRandomQuestion() {
+        if (!loadedQuestions.length) return;
+        var randomIndex = Math.floor(Math.random() * loadedQuestions.length);
+        var q = loadedQuestions[randomIndex];
+        showQuestionModal({
+          Order: q.Order,
+          Name: q.Name,
+          Description: q.Description,
+          Duration: defaultDurationMinutes
+        });
+      }
+
+      modalEl.addEventListener("hidden.bs.modal", clearModalTimers);
+
+      $.getJSON("data/Questions.json")
+        .done(function (data) {
+          loadedQuestions = Array.isArray(data) ? data : [];
+          var container = document.getElementById("questions");
+
+          loadedQuestions.forEach(function (val) {
+            var col = document.createElement("div");
+            col.className = "col";
+
+            var card = document.createElement("question-card");
+            card.setAttribute("order", val.Order);
+            card.setAttribute("duration", String(defaultDurationMinutes));
+            card.setAttribute("header", val.Name);
+            card.textContent = val.Description;
+
+            col.appendChild(card);
+            container.appendChild(col);
+          });
+
+          $("#questionCount").text(loadedQuestions.length + " questions");
+          $("#randomQuestionBtn").prop("disabled", loadedQuestions.length === 0);
+        })
+        .fail(function () {
+          $("#questionCount").text("0 questions");
+          $("#questions").html(
+            '<div class="col-12"><div class="alert alert-danger mb-0" role="alert">Unable to load questions right now.</div></div>'
+          );
+        });
+
+      $("#questions").on("question-select", "question-card", function (e) {
+        var detail = e.originalEvent && e.originalEvent.detail;
+        if (detail) {
+          showQuestionModal({
+            Order: detail.order,
+            Name: detail.header,
+            Description: detail.description,
+            Duration: detail.duration
+          });
+        }
       });
 
-      $(items.join("")).appendTo("#questions");
+      $("#randomQuestionBtn, #nextRandomBtn").on("click", pickRandomQuestion);
     });
-  });
-</script>
+  </script>
+</body>
 
 </html>
